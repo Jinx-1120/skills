@@ -9,7 +9,7 @@ description: "Use when existing code needs local, cross-boundary, plan-backed, o
 
 Determine whether the current structure still fits real user, operator, and maintenance stories. Treat architecture as a set of falsifiable choices, not as a constraint that is correct merely because it already exists. Prefer evidence-backed subtraction and small accepted limitations over template architecture.
 
-This is a review skill. It may validate or challenge a structural concern, but it does not design detailed target interfaces, schemas, migrations, or state machines and does not implement a refactor. Route concrete failures to `diagnose`, ambiguous product intent to `grill-plan`, interface or seam alternatives to `improve-codebase-architecture`, selected system design to `technical-plan`, and approved edits to `implement`.
+This is a review skill. It may validate or challenge a structural concern, but it does not design detailed target interfaces, schemas, migrations, or state machines and does not implement a refactor. Route specific PR, branch, or diff defect review to `change-review`, concrete failures to `diagnose`, loose problem naming to `reframe`, ambiguous product intent to `grill-plan`, interface or seam alternatives to `improve-codebase-architecture`, selected system design to `technical-plan`, and approved edits to `implement`.
 
 ## Scope And Evidence
 
@@ -42,7 +42,8 @@ This prevents two opposite errors: protecting a bad original structure and propo
 Apply only lenses that can affect the current stories:
 
 - `Ownership and locality`: one owner per fact, policy, and side effect; a change lands where that owner lives.
-- `Main-flow clarity`: maintainers can follow the primary path without reconstructing pass-through layers or hidden state.
+- `Main-flow clarity`: humans and coding agents can follow the primary path without reconstructing pass-through layers, scattered implicit conventions, or hidden state.
+- `Design flaw vs. implementation drift`: separate whether observed friction comes from an unsound underlying model, boundary, or token/contract definition versus callers drifting away from a sound one, so remediation targets the real owner.
 - `Depth and deletion`: interfaces hide meaningful complexity; deleting a layer removes concepts rather than scattering them into callers.
 - `Duplication and utility leverage`: shared rules have one meaning and project or platform utilities are reused when they still fit.
 - `Reality of seams`: production variation, a real protocol or ownership boundary, or a useful deterministic responsibility justifies the seam without relying on a test-only consumer.

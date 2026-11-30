@@ -1,0 +1,4 @@
+interface:
+  display_name: "Change Review"
+  short_description: "Run-proven adversarial PR and diff review"
+  default_prompt: "Use $change-review to independently review this PR, branch diff, or handoff brief: prove behavioral defects with real command output, suppress speculative noise, cap non-runnable contract drift at three cited items, and report a clear verdict without applying fixes."

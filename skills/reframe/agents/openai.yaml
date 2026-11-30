@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reframe"
+  short_description: "Reframe loose problems into expert primitives"
+  default_prompt: "Use $reframe to inspect my files and description directly, disambiguate the problem shape, identify the 4 to 6 highest-leverage verified expert primitives and neighboring-field analogies with break-points, guard against overkill, and rewrite the problem statement."

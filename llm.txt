@@ -36,11 +36,14 @@ Descriptions are trigger contracts. They should state what the skill does and fr
 ## Skill Routing
 
 - `architecture-review`: review existing code for evidence-backed structural drift, hidden ownership, duplicated rules, zombie paths, utility bypass, disproportionate complexity, testability, or operability. Do not implement the refactor.
+- `change-review`: independently and adversarially review a PR, branch diff, commit range, working tree change, or review handoff with run-proven behavioral defects, suppressed speculative noise, capped cited contract drift, and post-fix re-audits. Do not apply fixes unless asked.
 - `diagnose`: analyze trajectory data step by step to find and report a problem's root cause, then propose a simple repair that fixes the cause.
+- `feasibility-research`: investigate external APIs, platforms, permission gates, sandbox-versus-production gaps, or competing products from primary sources with exact freshness dates, map findings to the current codebase, and recommend build, integrate, or adapt.
 - `grill-plan`: converge materially ambiguous goals, scope, success criteria, or consequential product choices after resolving discoverable facts.
 - `improve-codebase-architecture`: find deepening opportunities or directly design and compare module interfaces, seam placement, adapters, test surfaces, and AI-navigable code shapes. It does not require a prior architecture-review finding.
 - `implement`: carry a clear feature, refactor, test, workflow, UI, API, schema, or documentation task through coherent edits and proportionate verification.
 - `investment-research`: produce a medium- to long-term listed-company investment research report that explains the correct industry lens, peer position, industry capacity, growth ability and competitive advantage, cash-flow and relative valuation, price-in judgment, value-upside path, and invalidation conditions, with Markdown or Word output when requested.
+- `reframe`: reframe a loosely named or cross-domain problem from first principles by disambiguating problem shapes, naming 4 to 6 verified high-leverage primitives, borrowing neighboring-field analogies with explicit break-points, guarding against overkill, and rewriting the problem statement.
 - `task-breakdown`: sequence approved work only when size, risk, dependencies, rollout, or reviewability make one coherent implementation slice unsafe.
 - `teach`: run a multi-session learning workspace with a mission, trusted resources, real project, practice, feedback, references, and evidence-based learning records.
 - `technical-plan`: design an end-to-end technical contract for mostly settled behavior, including ownership, state, data flow, failures, recovery, observability, migration, rollout, verification, and final boundaries; use `improve-codebase-architecture` instead for focused alternative interfaces or seam placement.
@@ -52,9 +55,12 @@ Descriptions are trigger contracts. They should state what the skill does and fr
 The skills form a routing graph, not a mandatory chain. A task may go directly to the owning skill:
 
 ```text
+loose framing -> reframe -> grill-plan / technical-plan
+external feasibility -> feasibility-research -> grill-plan / technical-plan
 ambiguity -> grill-plan -> technical-plan (only if design choices remain)
 failure -> diagnose -> implement (only if fixing was requested)
-review -> architecture-review -> improve-codebase-architecture (when design options help)
+structural review -> architecture-review -> improve-codebase-architecture (when design options help)
+diff/PR review -> change-review -> implement (only if fixes are requested) -> change-review (re-audit)
 module/interface/seam design -> improve-codebase-architecture (directly)
 approved large work -> task-breakdown -> implement
 clear work -> implement
@@ -64,7 +70,7 @@ medium/long-term listed-company research -> investment-research
 
 If the user requested end-to-end completion, transition between applicable skills in the same task once no material choice or authority gap remains. If the user requested only a plan, review, explanation, or diagnosis, stop at that outcome.
 
-Handoff artifacts persist to the project's planning location, or `docs/plans/<slug>/` with stage names `requirements.md`, `technical-plan.md`, `prd.md`, `tasks.md`. Downstream skills read them from there before asking and do not reopen recorded decisions; the final message names the path and the next owner.
+Handoff artifacts persist to the project's planning location, or `docs/plans/<slug>/` with stage names `research.md`, `requirements.md`, `technical-plan.md`, `prd.md`, `tasks.md`. Downstream skills read them from there before asking and do not reopen recorded decisions; the final message names the path and the next owner.
 
 ## Repository Maintenance
 

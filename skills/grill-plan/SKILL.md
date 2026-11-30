@@ -15,11 +15,14 @@ Treat the current implementation as evidence about constraints, not as an automa
 
 Use this skill when uncertainty is about what should be built or what outcome is acceptable. Adjacent work belongs to:
 
+- `reframe` when the problem shape or domain model itself is loosely named and needs first-principles framing first.
+- `feasibility-research` when external APIs, platforms, or competing solutions must be investigated before choices can be framed.
 - `diagnose` for a concrete wrong behavior.
 - `technical-plan` for settled behavior that still needs technical design.
 - `implement` for a clear task ready to build.
 - `to-prd` for a document based on accepted decisions.
 - `architecture-review` for evidence-backed review of an existing structure.
+- `change-review` for evidence-backed review of a specific PR, branch, or diff.
 
 Material product choices remain with the user. An end-to-end delivery request may continue into the next applicable skill once those choices are resolved and no new authority is required.
 
@@ -32,7 +35,13 @@ Classify uncertainty by what can legitimately resolve it:
 - `Consequential choice`: alternatives change visible behavior, scope, ownership, security, cost, rollout, or an irreversible effect.
 - `Missing authority`: the next action would affect an external system or person, or materially expand the request.
 
-Investigate discoverable facts before asking. State a reversible assumption only when it matters to the result. Ask the smallest decision packet that lets work continue, with a recommendation, the meaningful alternatives, and why evidence cannot decide.
+Investigate discoverable facts before asking. State a reversible assumption only when it matters to the result.
+
+When multiple consequential choices remain, work the decision tree in **frontier rounds**:
+
+- Ask only the current frontier—decisions whose prerequisites are already settled. Hold downstream questions that depend on open answers for the next round.
+- Number each open question (`Q1`, `Q2`, ...) with its meaningful alternatives, why evidence cannot decide, and an explicit recommended default so the user can batch-accept defaults and override only specific items (for example, "Q2 option B, accept defaults for the rest").
+- Treat batch-default acceptance as settled accepted decisions and advance immediately without ceremonial re-confirmation.
 
 When an existing architecture or workflow conflicts with the accepted outcome, keep the outcome intact and label the implementation constraint as `challenged`; do not silently shrink the requirement to fit the current system.
 

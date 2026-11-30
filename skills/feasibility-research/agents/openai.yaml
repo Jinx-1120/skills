@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feasibility Research"
+  short_description: "Research APIs, platforms, and competitors"
+  default_prompt: "Use $feasibility-research to investigate the external APIs, platforms, or competing products from primary sources with exact freshness dates, surface permission and sandbox-versus-production gaps, map findings back to this codebase, and recommend whether to build, integrate, or adapt."

@@ -39,7 +39,7 @@ For every product-surface specification, build, redesign, polish, or review, rea
 
 ## Acceptance Context
 
-Before proposing or editing, understand the target user and primary task, platform and size classes, input methods and accessibility needs, existing design system and components, product behavior and data contracts that must remain stable, current rendered baseline when one exists, and observable visual done criteria.
+Before proposing, auditing, or editing, confirm the exact surface boundary (for example, an inner panel or conversation stream versus the surrounding application shell) so reviews and component inventories stay tightly scoped. Understand the target user and primary task, platform and size classes, input methods and accessibility needs, existing design system and components, product behavior and data contracts that must remain stable, current rendered baseline when one exists, and observable visual done criteria.
 
 Use real domain content and realistic data shapes. Missing, long, empty, zero, stale, partial, error, and permission-limited states matter only where the product can actually produce them.
 
@@ -47,7 +47,7 @@ Use real domain content and realistic data shapes. Missing, long, empty, zero, s
 
 Choose one coherent visual direction grounded in the product's domain and repeated-use workflow. Let composition, typography, spacing, contrast, color, and alignment establish hierarchy. Containers, effects, imagery, and motion earn their place by clarifying grouping, state, affordance, or brand character.
 
-Reuse project components, tokens, icons, and layout primitives when they fit. Preserve platform conventions, responsive or adaptive behavior, keyboard and touch interaction, safe areas, focus, selection, resizing, and text overflow in proportion to the surface.
+Reuse project components, tokens, icons, and layout primitives when they fit. When aligning to a design system or a measured reference surface, inspect actual computed spacing, typography, alignment, and token values instead of eyeballing, and explicitly separate token or primitive definition defects from component-level implementation drift before applying local overrides. Preserve platform conventions, responsive or adaptive behavior, keyboard and touch interaction, safe areas, focus, selection, resizing, and text overflow in proportion to the surface.
 
 The result should feel specific to this product without inventing features, metrics, or copy merely to make the screen look complete.
 

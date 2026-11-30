@@ -9,7 +9,7 @@ description: "Use when the desired behavior is mostly settled but implementation
 
 Design the smallest buildable system that satisfies the accepted outcome. Ground decisions in current repository or runtime evidence, user-approved constraints, or explicit assumptions, and make the contract self-contained for an implementer who did not see the earlier conversation.
 
-Use `grill-plan` when product intent is still materially ambiguous, `diagnose` for an unexplained failure, `architecture-review` to establish whether a structural concern is real, `improve-codebase-architecture` for focused interface alternatives, `to-prd` for decision-faithful documentation without new design, and `implement` when the task is already buildable.
+Use `reframe` when the problem domain or conceptual model is still loosely named, `feasibility-research` when external APIs, platforms, or competing solutions need investigation before locking decisions, `grill-plan` when product intent is still materially ambiguous, `diagnose` for an unexplained failure, `architecture-review` to establish whether a structural concern is real, `improve-codebase-architecture` for focused interface alternatives, `to-prd` for decision-faithful documentation without new design, and `implement` when the task is already buildable.
 
 A planning-only request stops at the plan. An end-to-end delivery request may continue to implementation once the design is decision-complete and no new authority or review gate is required.
 
@@ -34,7 +34,7 @@ Choose the depth from the risk, not from a fixed template:
 
 Establish the user-visible outcome, observable done criteria, accepted decisions, non-goals, rejected options, entry points, consumers, artifacts, compatibility, freshness, and open decisions. Label verified facts, inferences, assumptions, and unresolved choices.
 
-Trace the real system far enough to identify current owners, callers, writers, readers, schemas, utilities, runtime boundaries, and deployment facts. Current data or deployment claims need exact environment and freshness evidence. Reuse or deliberately supersede project and platform utilities rather than inventing parallel rules for parsing, time, validation, authorization, retries, caching, or serialization.
+Trace the real system far enough to identify current owners, callers, writers, readers, schemas, utilities, runtime boundaries, and deployment facts. Current data or deployment claims need exact environment and freshness evidence. For external APIs, connectors, or third-party platforms, verify capability limits, auth scopes or approval gates, rate and webhook constraints, and sandbox-versus-production parity from primary docs or live probes before locking the architecture. Reuse or deliberately supersede project and platform utilities rather than inventing parallel rules for parsing, time, validation, authorization, retries, caching, or serialization.
 
 Separate two kinds of contract:
 

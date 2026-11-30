@@ -11,7 +11,7 @@ Carry a clear task from current-system evidence through a coherent edit and prop
 
 A build or fix request authorizes ordinary in-scope local edits and non-destructive validation. It does not authorize a materially different feature, destructive migration, external publication, production mutation, or unrelated cleanup.
 
-Use `diagnose` for an unexplained failure, `grill-plan` for material product ambiguity, `technical-plan` for unsettled ownership, state, migration, or rollout, and the architecture skills when interface shape or structural validity is the unresolved work.
+Use `diagnose` for an unexplained failure, `grill-plan` for material product ambiguity, `technical-plan` for unsettled ownership, state, migration, or rollout, `change-review` when an independent or adversarial review of the finished diff is requested, and the architecture skills when interface shape or structural validity is the unresolved work.
 
 ## Change Context
 
@@ -20,8 +20,8 @@ Establish enough context to act without turning a small task into a planning cer
 - User-visible outcome, downstream consumers, observable done criteria, and behavior that must remain unchanged.
 - Input, output, errors, source of truth, persistence, freshness, artifacts, and side effects that matter to this change.
 - In-scope entry points and any accepted compatibility, migration, rollout, or non-goal constraints.
-- Current worktree, applicable instructions, owning module, callers, tests, utilities, and project-native commands.
-- The upstream artifact when one exists: a task list, technical plan, PRD, or requirements contract, typically under the project's planning location or `docs/plans/<slug>/`. Read it before exploring; do not re-derive decisions it already records, and do not reopen them with the user.
+- Current worktree, branch freshness against upstream when concurrent changes may have landed, applicable instructions, owning module, callers, tests, utilities, and project-native commands.
+- The upstream artifact when one exists: a task list, technical plan, PRD, requirements contract, or review handoff/feedback brief, typically under the project's planning location, `docs/plans/<slug>/`, or a referenced handoff path. Read it before exploring; do not re-derive decisions it already records, and do not reopen them with the user.
 
 Resolve discoverable facts from the repository or runtime. Make reversible project-native assumptions when they preserve the result; ask only when a missing decision changes behavior, data, security, compatibility, cost, authority, or an irreversible effect. Preserve unrelated user changes.
 
@@ -29,7 +29,7 @@ When a supplied plan or status artifact is part of the workflow, keep its transi
 
 ## Coherent Edit
 
-Place the change at the owner of the rule, fact, state, or side effect and cover every entry point that shares the contract. Reuse existing project and platform capabilities where they fit. New abstraction is justified by current duplication, locality, caller leverage, or a real seam—not by hypothetical variation or test convenience.
+Place the change at the owner of the rule, fact, state, or side effect and cover every entry point that shares the contract. Before applying a local patch, check from first principles whether it merely papers over a flawed upstream owner, shared schema, design token, or adapter; prefer the simplest globally coherent ("New Jersey") mechanism over both local workarounds and speculative generality. Reuse existing project and platform capabilities where they fit. New abstraction is justified by current duplication, locality, caller leverage, or a real seam—not by hypothetical variation or test convenience.
 
 Treat the selected architecture as a working hypothesis. Evidence that a change needs a second owner, copied rule, boundary bypass, cross-layer dependency, or non-removable compatibility path may invalidate it. Resolve a local contradiction when that remains inside the accepted task; otherwise surface the evidence and the smallest design decision needed instead of layering a workaround onto the old structure.
 
@@ -59,4 +59,4 @@ At parsing and data boundaries, use realistic upstream shapes and cover malforme
 
 Finish when the requested behavior exists across every in-scope entry point, verification matches the original acceptance and risk, architecture counterevidence has been resolved or surfaced, unrelated changes remain intact, and temporary probes are removed or intentionally retained.
 
-Report the outcome, material changes, why ownership is coherent, evidence by level with the exact commands run and their results, and residual risk. Keep local, artifact, runtime, migration, deployment, and live claims separate. When the work came from a task list or plan artifact, record which tasks are done and what evidence closed them in that artifact or in the final message so the next session can continue.
+Report the outcome, material changes, why ownership is coherent, evidence by level with the exact commands run and their results, and residual risk (including any separate live data remediation or backfill not executed locally). Keep local, artifact, runtime, migration, deployment, and live claims separate. When the work came from a task list or plan artifact, record which tasks are done and what evidence closed them in that artifact or in the final message so the next session can continue.

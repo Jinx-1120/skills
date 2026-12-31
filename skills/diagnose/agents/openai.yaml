@@ -1,4 +1,4 @@
 interface:
   display_name: "Diagnose"
-  short_description: "Find root causes and propose simple, lasting fixes"
-  default_prompt: "Use $diagnose to analyze the trajectory data, derive and report the root cause step by step, and propose a simple New Jersey-style repair that fixes the cause rather than its symptoms."
+  short_description: "Prove unknown root causes before fixing"
+  default_prompt: "Use $diagnose to correlate code and available live/trajectory evidence hop by hop, rule out alternatives, prove the root cause and owner, and either propose a simple New Jersey-style repair (if diagnosis-only) or hand off to $implement (if fixing was requested)."

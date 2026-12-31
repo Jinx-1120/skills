@@ -1,69 +1,60 @@
 ---
 name: change-review
-description: "Use when a PR, branch diff, commit range, working tree change, or review handoff needs independent, adversarial defect and contract review where behavioral findings must be proven by running against real code, defensive speculation is suppressed, and non-runnable spec or structural drift is tightly capped; also use for post-fix re-audits and synthesizing multi-reviewer findings. Do not implement fixes unless explicitly asked."
+description: "Independently review a PR, branch diff, commit range, working tree change, handoff brief, or delegated cross-model/subagent audit: prove behavioral bugs with reachable runs, suppress speculation, cap contract drift, and damp post-fix re-audits."
 ---
 
 # Change Review
 
 ## Goal And Boundary
 
-Independently and adversarially review a concrete change to surface real defects that break the intended contract while eliminating defensive paranoia, speculative risk noise, and style nitpicks.
+Independently and adversarially review a concrete change to expose real defects breaking the intended contract while suppressing speculative paranoia, synthetic-test gaming, and infinite review-fix loops.
 
-This is a review-only skill. Report verified findings; do not edit production code or silently apply fixes unless the user explicitly asks to fix them after review. Route whole-project or subsystem structural audits to `architecture-review`, unexplained incident root-cause analysis to `diagnose`, module or seam redesign to `improve-codebase-architecture`, and approved fixes to `implement`.
+Review-only pass: report verified findings without editing production code unless the user asks to fix afterward. Do not expand into a whole-repo structural redesign or guess fixes without proof.
 
-## Scope And Intent
+## Scope, Intent, And Priority
 
-Establish scope from the user's request, a supplied review handoff brief (for example under `tmp/handoff/` or `docs/plans/<slug>/`), the PR description, or the branch diff from its merge base with the base branch through the working tree.
+Establish scope from the user's request, review handoff (`tmp/handoff/...` or `docs/plans/<slug>/`), PR description, or branch diff from merge base through working tree. Check branch freshness against the remote base when concurrent upstream edits may overlap.
 
-Before judging code:
+Restate intent, observable contract, and non-goals briefly; flag material ambiguity instead of inventing stricter requirements. Prioritize by impact and ease of automated checking: let deterministic checks (typecheck, lint, unit tests) carry low-risk paths, and concentrate adversarial probing on **high-risk or irreversible boundaries** (multi-tenant auth/isolation, external outbound side effects, durable data corruption, core invariants).
 
-- Check branch freshness against the remote base when concurrent upstream commits may overlap or supersede local changes.
-- Restate the change's intent, observable contract, and explicit non-goals in a few lines from the user request, commits, PR or handoff artifact, and nearest repository instructions.
-- If intent is materially ambiguous and changes whether an observed behavior is a defect, flag the ambiguity explicitly or ask rather than inventing a stricter requirement.
+## Three-Track Finding Contract
 
-## Two-Track Finding Contract
+### Track A: Behavioral Defects (Reachable Run-Proven Gate)
 
-Keep runnable behavioral defects strictly separate from non-runnable contract drift so high-sensitivity speculation cannot masquerade as a proven bug.
+A behavioral, logic, regression, parsing, state, concurrency, or security bug survives **only when proven by running against real code** (failing focused test, minimal repro command, or command output showing wrong behavior vs. intent).
 
-### Track A: Behavioral And Correctness Defects (Execution-Proven Gate)
+- **Real-entry reachability**: the repro MUST trigger through a **real public entry point, realistic upstream payload, or valid caller chain**. Synthetic tests stuffing impossible `nil` or malformed values directly into private helpers already guarded by type/boundary owners are **invalid**—move them to `Dropped / Filtered`.
+- **Suppress speculative noise**: omit anything not run, including hypothetical failures requiring an unverified caller, a future edit, or defensive checks without a realistic trigger. **`No verified findings` is a valid, high-signal result.**
+- Keep repro probes isolated (separate worktree or deleted after capture) so the reviewed tree stays clean.
+- When external services, credentials, or production runtimes block execution, record under `Unverified Proof Gaps` with the exact missing precondition and probe needed—never promote guesses to Track A.
 
-A behavioral, logic, regression, parsing, state, concurrency, or security-path finding survives **only when proven by running against the real code**: a failing focused test, a minimal reproduction command or script, or real command output showing the wrong behavior alongside what the intent requires.
+### Track B: Contract And Structural Drift (Capped, Cited)
 
-- Keep temporary reproduction probes clean: run them in an isolated worktree when available or remove throwaway scripts afterward so the reviewed working tree remains unmodified.
-- **Suppress speculative noise**: leave out anything you did not run, including hypothetical failures that require an unverified caller, a future code change, an impossible internal state already excluded by the type or boundary owner, or defensive "just in case" checks with no realistic trigger path.
-- Do not invent findings to appear thorough. **`No verified findings` is a valid, high-signal result.**
-- When an external service, credential, or production-only runtime genuinely blocks local execution, do not promote an unrun guess into Track A. Record it under `Unverified Proof Gaps` with the exact missing environment precondition and the exact command or probe that would prove or disprove it.
+Report non-runnable issues only when violating an **explicit, cited contract in scope**: a user-locked requirement or invariant, design-system/token spec, documented single-owner rule bypassed by duplicated logic, or local workaround masking an upstream flaw. Cite exact `file:line`, violated contract, and concrete impact. **Hard cap: at most 3 high-leverage items.** Omit style, naming, formatting, and speculative abstractions.
 
-### Track B: Contract And Structural Drift (Capped, Citation-Backed)
+### Track C: Unrequested Behavior (Traced To The User's Words)
 
-Report non-runnable issues here only when they violate an explicit, cited contract in scope:
+List each change in the diff that users will feel—something they could do stops working, or the result differs (limits, default values, timeouts, refusals, permissions, removed behavior)—that no sentence of the user's own messages asks for. Check against those messages, not the plan or the brief: a plan can carry an inference the user never saw. No failing run is needed, because the code may work exactly as written. Skip fixes that restore promised behavior. Report `file:line`, what users will notice, and that the user has to decide.
 
-- An accepted requirement, PRD, or design-system/token specification.
-- A documented repository invariant or single-owner rule bypassed by duplicated logic.
-- A local workaround that visibly masks an upstream owner defect or adds unjustified complexity over a simpler coherent mechanism.
+## Delegated Review Propagation And 2-Round Damping
 
-Every Track B item must cite exact `file:line`, the violated contract or owner, and the concrete user or maintenance cost. **Cap Track B at 3 high-leverage items.** Omit pure style, naming preferences, formatting, and speculative abstractions.
+Work in the current session by default; delegate to parallel, subagent, or cross-model reviewers only when explicitly requested. When delegating, **copy this exact contract verbatim into every reviewer brief**:
 
-## Independent Verification And Re-Audit
+> **Delegated Review Contract (Strict)**:
+> 1. Read-only: do not edit repo files; keep temporary repro probes isolated and clean them up.
+> 2. Track A requires an exact command and failure output via a **real public entry point or valid caller chain** (never impossible synthetic inputs into private helpers).
+> 3. Omit unrun guesses, future-change risks, style nits, and defensive checks. `No verified findings` is valid.
+> 4. Track B (cited contract violations only): max 3 items with `file:line`.
+> 5. Track C: user-felt changes that no quoted user message asks for. Needs no failing run. The brief must carry the user's messages verbatim.
+> 6. Report title, `file:line`, exact command, observed output, and expected behavior per intent.
 
-Work in the current session by default; delegate to parallel or independent reviewers only when the user or workflow explicitly requests multi-reviewer verification.
+When synthesizing delegated or prior findings: independently re-run every Track A command against the real tree; keep only reachable, reproducible intent breaks; merge shared root causes; report a `Dropped / Filtered` tally with reasons.
 
-When synthesizing findings from delegated reviewers, cross-agent passes, or prior review artifacts:
-
-- Independently re-run every Track A reproduction command against the actual tree before accepting it.
-- Keep a finding only when the re-run output demonstrates the failure and that failure breaks the stated intent.
-- Merge findings that share a single root cause.
-- Report a `Dropped / Filtered` summary listing the count and concrete reason for every rejected item (unverified speculation, could not reproduce, contradicts intent or non-goal, or style-only).
-
-When re-auditing after fixes, confirm that each previously accepted finding is closed by a durable test or re-run verification and that the fix introduced no regressions or local-patch hacks. Do not reopen previously rejected nitpicks.
+**Post-fix re-audit (max 2 rounds)**:
+- Round 2 checks **only** (a) closure of Round 1 accepted items by durable tests/re-runs, and (b) reachable, run-proven Track A regressions introduced by the fix diff itself.
+- **Drop new noise silently into `Dropped / Filtered`**: discard newly invented speculative risks, style nits, or Track B anxieties on untouched code.
+- **Escalate real regressions instead of looping**: if Round 2 still proves a reachable Track A regression (or Round 1 stays broken), **stop delegating further review rounds** and escalate the failing repro directly to the user. Never spin Round 3+.
 
 ## Output
 
-Lead with the verdict (`Ready`, `Changes Requested — N verified findings`, or `Blocked on verification`), followed by:
-
-- **Intent And Scope**: concise restatement plus base/head commits, worktree, or handoff artifact inspected.
-- **Track A — Verified Findings**: for each finding, title, `file:line`, exact command run, observed output, expected behavior per intent, and root cause (or `No verified findings`).
-- **Track B — Contract And Structural Drift**: up to 3 cited items, omitted if none.
-- **Unverified Proof Gaps**: only when execution was genuinely blocked by environment or external dependencies, with the exact probe needed to close each gap.
-- **Dropped / Filtered**: included when vetting delegated or prior review findings, with counts and reasons.
-- **Next Owner**: ready to merge/submit, or route to `implement`, `diagnose`, or `architecture-review`.
+Lead with verdict (`Ready`, `Changes Requested — N verified findings`, or `Escalate / Blocked`), then `Intent And Scope`, `Track A — Verified Findings` (or `No verified findings`), `Track B — Contract Drift` (≤3, omit if none), `Track C — Unrequested Behavior` (omit if none), `Unverified Proof Gaps` (if blocked), `Dropped / Filtered` (when vetting prior/delegated findings), and narrowest next step.

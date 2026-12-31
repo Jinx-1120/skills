@@ -1,84 +1,63 @@
 # Agent Skills Usage Guide
 
-This repository contains independently loadable skills for tool-using coding agents. Treat the Agent Skills specification, not a particular client, as the common contract.
+This repository contains 9 independently installable, link-closed coding-agent skills following the open Agent Skills specification. Each `skills/<name>/SKILL.md` is self-contained at runtime—clients that mount individual skill directories never need to read this guide for a skill to work correctly.
 
 ## Discovery Contract
 
-During discovery, read only `name`, `description`, and path from each `skills/*/SKILL.md`. Load a full skill body only after the request matches its description or the user explicitly invokes it.
+During discovery, read only `name`, `description`, and path from each `skills/*/SKILL.md`. Keep `description` purely positive and concise (~150–260 chars, no `"Not for <sibling>"` negation lists that bleed keywords across neighboring skills).
 
-Descriptions are trigger contracts. They should state what the skill does and front-load when it applies because large skill lists may be truncated. Workflow details belong in the body. Client UI help belongs only in an optional client adapter.
+**Null Class (`∅` — load no skill)**: skip all skills for single-file mechanical edits (copy tweaks, typos, single-line renames, constants), compiler or stack-trace errors that already pinpoint an obvious typo, routine git/cleanup chores, or quick factual Q&A.
 
-## Portability Contract
+## Portability And Link-Closure Contract
 
-- `skills/<name>/SKILL.md` and its relative resources are the single behavior source of truth.
-- Use the standard `name` and `description` fields for discovery. Add standard optional fields only when they carry real portable value.
-- Describe needed capabilities rather than vendor tool names, channels, path variables, invocation sigils, or models.
-- Use relative paths for bundled resources. Let each client resolve the installed skill root.
-- Do not duplicate the workflow for Codex, Claude Code, OpenClaw, Hermes, or individual models.
-- Treat `agents/openai.yaml` as optional Codex presentation metadata. Its presence or absence does not change whether the skill is valid for another Agent Skills-compatible client.
+- `skills/<name>/SKILL.md` and its relative `references/` are the single, self-contained runtime source of truth.
+- Never leave dangling references to `llm.txt`, other uninstalled skills, or private conventions inside a `SKILL.md` body.
+- Describe capabilities rather than vendor tool names, channels, path variables, invocation sigils, or specific models.
+- Lower design-time theory labels into plain, directly executable engineering instructions inside `SKILL.md`.
+- Treat `agents/openai.yaml` as optional Codex presentation metadata; it never redefines triggers, workflow, permissions, or completion criteria.
 
-## Shared Execution Contract
+## Shared Design Principles (Each Encoded Directly Inside Applicable Skills)
 
-- Start from the requested outcome, boundaries, downstream consumer, and observable done criteria.
-- Inspect repository, runtime, data, and current external evidence before asking the user for facts that tools can resolve.
-- Classify uncertainty as a discoverable fact, reversible assumption, consequential decision, or missing authority.
-- Make safe project-native assumptions when they do not change the requested result; ask only for material choices.
-- Treat the newest explicit user correction as authoritative.
-- For time-sensitive claims, record the exact date, environment, version, or data cutoff.
-- Separate verified facts, inferences, assumptions, and unresolved proof gaps when the distinction affects the outcome.
-- Prefer the smallest coherent slice that covers the accepted contract and is semantically correct end to end. Reduce scope only through accepted non-goals; naming an omission does not make it complete.
-- Treat owner placement, dependency direction, interfaces, seams, and compatibility paths as evidence-backed structural hypotheses rather than permanent requirements. Architecture changes need falsification signals, ownership cutover, and removal of superseded paths.
-- Scale effort and artifacts to risk; do not force every task through a fixed workflow.
-- Keep static, code, artifact/read-back, runtime, and live evidence distinct.
-- Review-only, diagnosis-only, and planning-only requests do not authorize implementation. End-to-end build requests may move across skills without ceremonial gates when scope and authority remain unchanged.
-- Do not present local work as deployed, fresh, migrated, backfilled, published, or live without direct evidence.
+- **Minimum safety floor + simplicity ceiling**: pair mandatory real-boundary verification (durable tests, causal proof before unknown-cause fixes) with explicit upper bounds (no single-caller ports/adapters, no unrun paranoia, no human-calendar phasing, no local archive copies).
+- **Unlock mutable premises & ban performative filler**: treat legacy schemas, old identifiers, existing sibling code, and market templates as falsifiable choices (`A -> X`), never laws. Never silently shrink user invariants to simplify code.
+- **Five distinct evidence levels**: `Static` < `Code` < `Artifact/read-back` < `Runtime` < `Live`.
+- **Three reversibility tiers**: locally reversible (autonomous), externally visible soft-reversible (matching local proof + delivery intent), and externally irreversible (production data mutation, real customer outbound action, external auth/billing — always **Fail-Closed** pending explicit authorization).
+- **Phase dominance & clean context boundaries**: `implement` explicitly supersedes prior read-only constraints once the user authorizes edits in the same session; across exploratory framing/critique → deterministic build, prefer transferring purified artifacts across a clean context boundary.
+- **Dated state headers for persisted artifacts**: `docs/plans/<slug>/{research,requirements,technical-plan}.md` open with `<!-- state-header: base=<git-short-sha> | updated=YYYY-MM-DD -->` tagging `[user]`, `[evidence@sha/date]`, `[assumption]`, and `[killed]`. On drift (`HEAD != base`), keep `[user]` decisions and incrementally re-verify `[evidence]`.
 
-## Skill Routing
+## Skill Catalog (9 Orthogonal Skills + `∅`)
 
-- `architecture-review`: review existing code for evidence-backed structural drift, hidden ownership, duplicated rules, zombie paths, utility bypass, disproportionate complexity, testability, or operability. Do not implement the refactor.
-- `change-review`: independently and adversarially review a PR, branch diff, commit range, working tree change, or review handoff with run-proven behavioral defects, suppressed speculative noise, capped cited contract drift, and post-fix re-audits. Do not apply fixes unless asked.
-- `diagnose`: analyze trajectory data step by step to find and report a problem's root cause, then propose a simple repair that fixes the cause.
-- `feasibility-research`: investigate external APIs, platforms, permission gates, sandbox-versus-production gaps, or competing products from primary sources with exact freshness dates, map findings to the current codebase, and recommend build, integrate, or adapt.
-- `grill-plan`: converge materially ambiguous goals, scope, success criteria, or consequential product choices after resolving discoverable facts.
-- `improve-codebase-architecture`: find deepening opportunities or directly design and compare module interfaces, seam placement, adapters, test surfaces, and AI-navigable code shapes. It does not require a prior architecture-review finding.
-- `implement`: carry a clear feature, refactor, test, workflow, UI, API, schema, or documentation task through coherent edits and proportionate verification.
-- `investment-research`: produce a medium- to long-term listed-company investment research report that explains the correct industry lens, peer position, industry capacity, growth ability and competitive advantage, cash-flow and relative valuation, price-in judgment, value-upside path, and invalidation conditions, with Markdown or Word output when requested.
-- `reframe`: reframe a loosely named or cross-domain problem from first principles by disambiguating problem shapes, naming 4 to 6 verified high-leverage primitives, borrowing neighboring-field analogies with explicit break-points, guarding against overkill, and rewriting the problem statement.
-- `task-breakdown`: sequence approved work only when size, risk, dependencies, rollout, or reviewability make one coherent implementation slice unsafe.
-- `teach`: run a multi-session learning workspace with a mission, trusted resources, real project, practice, feedback, references, and evidence-based learning records.
-- `technical-plan`: design an end-to-end technical contract for mostly settled behavior, including ownership, state, data flow, failures, recovery, observability, migration, rollout, verification, and final boundaries; use `improve-codebase-architecture` instead for focused alternative interfaces or seam placement.
-- `to-prd`: write a decision-faithful PRD, implementation brief, or self-contained consultation brief from accepted requirements and approved technical decisions.
-- `visual-design-craft`: specify, implement, polish, or review web, mobile, or desktop product interfaces through platform-aware states and proportionate rendered evidence.
+- **Null (`∅`)**: mechanical single-file edits, stack-trace-obvious typos, git chores, quick Q&A → load no skill.
+- **Framing & Structural Critique (Read-only)**:
+  - `reframe`: outward first-principles reframing, problem disambiguation, 4–6 verified primitives, and zero-sycophancy cross-disciplinary blind-spot analysis.
+  - `architecture-review`: inward adversarial audit of existing code or a proposed architecture draft for mutable premises, template inertia, horizontal-core leaks, pass-through layers, design-flaw vs. implementation-drift, and safe deletions.
+- **Empirical Grounding & Convergent Contracts**:
+  - `feasibility-research`: primary-source external API, platform, permission, sandbox-vs-production, and competitor research mapped to the codebase without feature collages.
+  - `grill-plan`: converge materially ambiguous product goals via frontier rounds with recommended defaults and cheap-prototype exits.
+  - `technical-plan`: buildable technical contract for mostly settled cross-boundary work (ownership, durable state, `Discovery` vs. `Platform Commitment`, production-grounded migration, verification, plus conditional `references/module-design.md` and `references/wave-sequencing.md`).
+- **Execution, UI Craft, & Falsification**:
+  - `diagnose`: prove unknown or cross-hop root causes from logs, telemetry, state, and code before editing (both diagnosis-only and diagnose-and-fix).
+  - `implement`: build clear, known-cause multi-point changes with durable focused tests and verified evidence by level.
+  - `visual-design-craft`: platform-aware UI spec, build, polish, or review with computed token parity and honest rendered evidence.
+  - `change-review`: independent or delegated PR/diff/handoff review with zero-hop inline delegation contract, real-entry reachability proof, capped Track B drift, and 2-round damping.
 
 ## Composition
 
-The skills form a routing graph, not a mandatory chain. A task may go directly to the owning skill:
-
 ```text
-loose framing -> reframe -> grill-plan / technical-plan
-external feasibility -> feasibility-research -> grill-plan / technical-plan
-ambiguity -> grill-plan -> technical-plan (only if design choices remain)
-failure -> diagnose -> implement (only if fixing was requested)
-structural review -> architecture-review -> improve-codebase-architecture (when design options help)
-diff/PR review -> change-review -> implement (only if fixes are requested) -> change-review (re-audit)
-module/interface/seam design -> improve-codebase-architecture (directly)
-approved large work -> task-breakdown -> implement
-clear work -> implement
-visible UI work -> visual-design-craft, optionally with implement
-medium/long-term listed-company research -> investment-research
+trivial edit / obvious typo     -> ∅ (no skill)
+outward blind-spot / naming     -> reframe            (read-only)
+inward code or plan critique    -> architecture-review (read-only)
+external API / vendor / rival   -> feasibility-research -> grill-plan / technical-plan
+product ambiguity               -> grill-plan          -> technical-plan (if design remains)
+settled cross-boundary build    -> technical-plan      -> implement
+unknown root cause              -> diagnose            -> implement (if fixing requested)
+known-cause / clear build       -> implement           -> change-review (if review requested)
+visible UI craft                -> visual-design-craft (optionally with implement)
+diff / PR / delegated review    -> change-review       -> implement -> change-review (max 2 rounds)
 ```
-
-If the user requested end-to-end completion, transition between applicable skills in the same task once no material choice or authority gap remains. If the user requested only a plan, review, explanation, or diagnosis, stop at that outcome.
-
-Handoff artifacts persist to the project's planning location, or `docs/plans/<slug>/` with stage names `research.md`, `requirements.md`, `technical-plan.md`, `prd.md`, `tasks.md`. Downstream skills read them from there before asking and do not reopen recorded decisions; the final message names the path and the next owner.
 
 ## Repository Maintenance
 
-- Runtime content lives under `skills/<name>/`.
-- `SKILL.md` frontmatter follows the Agent Skills specification and contains only portable metadata.
-- Optional client adapters must not redefine triggers, workflow, permissions, or completion criteria from the portable skill.
-- Keep reusable skills free of local usernames, machine paths, temporary incidents, current prices, or project-specific names unless the skill is intentionally scoped to that project.
-- Preserve progressive disclosure; put conditional detail in directly linked references.
-- Use subagents only when the user or applicable instructions explicitly request delegation or parallel agent work.
-- After a public trigger or routing change, update the relevant catalog text. Refresh a client adapter only when it exists and becomes stale.
-- Prefer `skills-ref validate` for the portable package. Use client-native validation only for the clients actually being tested, then run affected scripts and `git diff --check`.
+- Inline short (<120-word) high-risk protocols directly in `SKILL.md`; place only heavy (>250-word), low-frequency conditional procedures in `references/` with explicit triggers.
+- Keep `skills/` free of local paths, usernames, private project names, vendor placeholders, and unnecessary cross-skill name coupling.
+- Validate spec compliance, word budgets, pairwise `description` overlap, relative links, portability, `git diff --check`, and local trigger/telemetry suites under `evals/`.

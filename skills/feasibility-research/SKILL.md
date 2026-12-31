@@ -1,40 +1,49 @@
 ---
 name: feasibility-research
-description: "Use when an engineering or product decision requires deep external feasibility research—investigating third-party APIs, platform capabilities, auth/permission gates, sandbox-versus-production limits, pricing/business models, or competing products—and mapping verified findings directly back to the current codebase to recommend build, integrate, or adapt."
+description: "Investigate third-party APIs, platform capabilities, auth/permission gates, sandbox-vs-production limits, pricing, or competing products from primary sources, and map verified findings to the current codebase to recommend build, integrate, or adapt."
 ---
 
 # Feasibility Research
 
 ## Goal And Boundary
 
-Produce a decision-grade technical and product feasibility brief that combines **verified current external evidence** with **the local codebase's actual architecture and constraints**, ending in a concrete recommendation (`build`, `integrate`, `adapt`, or `reject`).
+Produce a decision-grade technical and product feasibility brief combining **verified current external evidence** with **the local codebase's actual architecture**, ending in an actionable recommendation (`build`, `integrate`, `adapt`, or `reject`).
 
-This is a read-only investigation skill. Do not edit runtime code unless explicitly asked. Route loose conceptual naming to `reframe`, product-scope trade-offs to `grill-plan`, full engineering contracts for a chosen approach to `technical-plan`, listed-company equity valuation to `investment-research`, and approved builds to `implement`.
+Read-only investigation: do not edit runtime code unless explicitly asked. Stop at the grounded recommendation and name the narrowest next phase (requirement convergence, technical design, or implementation).
 
 ## Evidence And Freshness Discipline
 
-- Record the exact investigation date and source version, changelog date, or region scope for every time-sensitive claim (APIs, permissions, quotas, pricing, competitor features).
+- Record the exact investigation date plus source version, changelog date, or region/tier scope for every time-sensitive claim (APIs, permissions, quotas, pricing, competitor features).
 - Prefer primary sources—official API docs, platform policy pages, open-source SDKs, live probes, or directly inspected product flows—over secondary summaries. Open and verify external references before citing; drop unconfirmed citations.
-- Keep **verified facts**, **inferences**, **assumptions**, and **unresolved proof gaps** visibly separate. Never treat marketing pages or sandbox responses as proof of production behavior.
+- Keep **verified facts**, **inferences**, **assumptions**, and **unresolved proof gaps** visibly separate. Never treat marketing copy or sandbox responses as proven production behavior.
 
 ## Investigation Dimensions
 
-Apply only the dimensions relevant to the decision:
+Apply only dimensions material to the decision:
 
-- **Capability And Constraint Matrix**: classify each required capability plainly as `Supported`, `Partial / workaround`, `Gated (approval, scope, tier, or region)`, `Unsupported`, or `Unverified`. Capture hard limits that decide architecture: auth and app-review hurdles, rate limits, webhook vs. polling guarantees, pagination/freshness lag, data model mismatches, and pricing or unit-economics constraints.
-- **Sandbox vs. Production Parity**: explicitly flag differences between documentation, sandbox/test environments, and live production permissions, review criteria, or data visibility.
-- **Local System Mapping**: inspect the current repository first (existing adapters, domain boundaries, schemas, utilities, and relevant in-flight plans or branches) before judging options. Show what already fits, what requires a new boundary, and what existing abstractions would break.
-- **Option Comparison (Build vs. Integrate vs. Adapt)**: compare concrete paths from first principles with a New Jersey simplicity bias—minimum mechanism needed for the real use case, hidden operational or approval burden, lock-in or fragility, and the single sharpest signal that would falsify the recommended path.
+- **Capability & Constraint Matrix**: classify each required capability plainly as `Supported`, `Partial / workaround`, `Gated (approval, scope, tier, or region)`, `Unsupported`, or `Unverified`. Capture hard limits that decide architecture: auth/app-review hurdles, rate limits, webhook vs. polling guarantees, freshness/pagination lag, data model mismatches, and pricing/unit economics.
+- **Sandbox vs. Production Parity**: explicitly flag gaps between documentation, sandbox/dev environments, and live production permissions, review criteria, or data visibility.
+- **Extract Invariants, Not Feature Collages**: when comparing multiple external platforms, competitors, or papers, identify the **single underlying rule each one proves** and the **structural ceiling where it breaks**. Derive the local recommendation from those shared constraints—never stitch a "copy X from A, copy Y from B" feature collage.
+- **Local Codebase Mapping**: inspect the current repository first (existing adapters, domain boundaries, schemas, in-flight plans/branches) before judging options. Show what already fits, what requires a real adapter boundary, and whether existing sibling implementations are sound or flawed precedents.
+- **Build vs. Integrate vs. Adapt**: compare concrete paths with a simplicity bias—minimum mechanism needed, hidden operational/approval burden, lock-in risk, and the single sharpest signal that falsifies the recommendation. When docs cannot settle runtime behavior and a live probe or isolated prototype is cheaper than further speculation, specify that exact probe.
 
-## Output And Handoff
+## Output And Persistence
 
 Lead with the **verdict and recommended path**, then provide:
+1. Scope, freshness date, environment/region, and verified primary sources.
+2. Capability & constraint matrix.
+3. Sandbox-vs-production and approval gotchas.
+4. Invariant synthesis, local codebase mapping, and tradeoffs.
+5. Unresolved proof gaps with the cheapest live probe to close each.
+6. Narrowest next step.
 
-1. **Scope, Freshness, And Sources**: exact date, target region/tier/environment, and verified primary sources.
-2. **Capability & Constraint Matrix**: structured comparison grounded in primary evidence.
-3. **Sandbox vs. Production & Approval Gotchas**: concrete blockers that do not show up in happy-path docs.
-4. **Codebase Mapping & Tradeoffs**: how each viable path lands on the current system and why the recommended option wins globally.
-5. **Proof Gaps & Cheapest Live Probe**: anything that cannot be settled from docs alone, with the smallest real test or probe that settles it.
-6. **Next Owner**: route to `grill-plan` (product choices remain), `technical-plan` (path is settled and needs a full system contract), or `implement` (small, already-clear integration).
+Keep small findings inline. Persist durable or cross-session briefs to the project's planning directory or `docs/plans/<slug>/research.md`, opening with a compact state header so later sessions can detect drift:
 
-Keep concise findings inline. Persist to the project's planning/research directory or `docs/plans/<slug>/research.md` when durability or cross-session handoff is useful, and report the path in the final message.
+```markdown
+<!-- state-header: base=<git-short-sha> | updated=YYYY-MM-DD -->
+- Locked Decisions (`[user]`): ...
+- Verified Facts (`[evidence@sha/date]`): ...
+- Open Assumptions (`[assumption]`) / Overturned (`[killed]`): ...
+```
+
+Report the saved path and next owner in the final message.

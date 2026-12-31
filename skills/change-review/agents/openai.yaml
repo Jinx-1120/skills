@@ -1,4 +1,4 @@
 interface:
   display_name: "Change Review"
-  short_description: "Run-proven adversarial PR and diff review"
-  default_prompt: "Use $change-review to independently review this PR, branch diff, or handoff brief: prove behavioral defects with real command output, suppress speculative noise, cap non-runnable contract drift at three cited items, and report a clear verdict without applying fixes."
+  short_description: "Reachable run-proven PR and cross-model review"
+  default_prompt: "Use $change-review to independently review this diff, PR, handoff, or delegated cross-model audit: require reachable execution proof for Track A bugs, suppress speculative noise, cap cited Track B drift at three, propagate the inline contract verbatim if delegating, and stop after at most two post-fix rounds."

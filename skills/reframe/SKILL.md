@@ -1,56 +1,48 @@
 ---
 name: reframe
-description: "Use when a problem, product idea, or cross-domain capability is loosely named and needs first-principles reframing before planning or design: disambiguating competing problem shapes, identifying the 4 to 6 highest-leverage expert primitives with verified references, borrowing models from neighboring fields with explicit analogy break-points, guarding against over-engineering, and rewriting the problem statement."
+description: "Reframe a loosely named capability or probe an existing product or architecture direction from first principles: disambiguate problem shapes, name 4 to 6 verified primitives, test cross-disciplinary isomorphisms without sycophancy, and guard against overkill."
 ---
 
 # Reframe
 
 ## Goal And Boundary
 
-Reframe an early, cross-domain, or loosely described problem from first principles into canonical domain primitives that sharpen architecture and downstream prompts. Start directly from the user's own files, code, and words—never from a lossy summary.
+Shift a problem's framing upward from first principles—either naming a loosely described capability or probing an existing direction for non-obvious constraints and cross-disciplinary models that conventional designs miss. Start directly from the user's own files, code, known tradeoffs, and words—never from a lossy summary.
 
-This is a read-only conceptual framing skill. It does not run requirement interviews (`grill-plan`), research live external API or vendor constraints (`feasibility-research`), design module interfaces (`improve-codebase-architecture`), write an end-to-end technical contract (`technical-plan`), or edit code (`implement`).
+Read-only framing pass: do not edit code, author a full implementation contract, audit internal code drift, or run deep vendor API comparisons. Stop at the reframed problem statement and recommend the narrowest next phase.
 
 ## Disambiguate First
 
-If the user's code or description could name more than one structural problem, first list the 2 or 3 problem shapes it could be:
+If the input could describe 2 or 3 materially different problem shapes, list each with its canonical term and the observable distinguishing sign in the user's domain or codebase. Pick the likeliest shape grounded in real files and constraints, explain why, and frame the rest around it.
 
-- Give the one canonical term that names each shape.
-- State the observable distinguishing sign in the user's domain or codebase that tells them apart.
+## Core Primitives (4 To 6)
 
-Pick the likeliest problem shape grounded in the available files and context, explain why, and frame the rest of the response around it.
+Present the **4 to 6 highest-leverage expert concepts or models**, ranked by how much each changes ownership, data shape, invariants, or control flow. Keep canonical English terms alongside plain explanations even when writing in another language.
 
-## Core Primitives
+For each primitive provide:
+1. **Term and plain meaning**: one concrete sentence.
+2. **Anchor**: the exact part of the user's code, description, or tradeoff it governs.
+3. **Verified reference**: one real system, specification, or paper using it that way. Inspect external references before citing; drop any citation you cannot confirm.
+4. **Actionable leverage**: the concrete invariant, boundary, or specification it lets the user demand cleanly.
 
-Present the **4 to 6 highest-leverage expert concepts or terms**, ranked by how much each would change what actually gets built. Avoid academic taxonomy bloat; include only primitives that shift ownership, data shape, invariants, or control flow. Keep canonical English terms explicit alongside plain explanations even when writing in another language.
+## Cross-Disciplinary Isomorphisms Without Sycophancy
 
-For each primitive, provide:
+Pick 2 or 3 neighboring fields that solved the same structural shape under different names. For each, state what carries over, **where the analogy breaks**, and which invariants transfer safely.
 
-1. **Term and plain meaning**: one clear sentence with no jargon stacking.
-2. **Anchor in the user's input**: the exact part of their code or description it names.
-3. **Verified reference**: one real project, system, specification, or paper that uses the concept that way. Inspect or open external references before citing them; drop any citation you cannot confirm rather than guessing.
-4. **Actionable leverage**: the concrete capability, invariant, or specification it lets the user ask a builder or agent for cleanly.
-
-## Neighboring Fields And Analogy Limits
-
-Pick 2 or 3 neighboring fields that solved the same structural shape under different names. For each field, state:
-
-- What transfers cleanly to this problem.
-- **Where the analogy breaks** (the structural difference that makes blind copying fail).
-- Which terms or invariants come back unchanged.
+- **Falsify speculative hunches honestly**: when the user proposes a cross-disciplinary analogy, test for real structural correspondence first. If it changes no interface, state boundary, or failure mode, reject it plainly and explain why—never force a polite connection.
+- **High-signal delta only**: every borrowed concept or concern must directly alter a concrete design choice under the stated constraints. Omit textbook background, market conventions, and strawman "what not to copy" lists nobody proposed.
 
 ## Blind Spots And Simplicity Guard
 
-- **Unmentioned concerns**: name the 2 to 4 structural issues the user did not mention that will bite later (ownership boundaries, consistency, failure modes, lifecycle, or operator visibility).
-- **Simplicity guard**: follow a New Jersey ("Worse Is Better") bias—explicitly identify which canonical mechanisms from the literature are **unnecessary or overkill for the current scope**, so reframing simplifies the build instead of inflating it into over-engineering.
+- **Unmentioned constraints**: name 2 to 4 non-obvious structural issues that will bite later (ownership boundaries, human-role agency, timescale mismatch, failure modes, operator visibility).
+- **Simplicity guard**: apply a New Jersey ("Worse Is Better") upper bound—flag which canonical mechanisms from the literature are **unnecessary or overkill for the current scope** so reframing sharpens rather than inflates the build.
 
 ## Output
 
-Lead with the selected problem framing, then deliver:
-
-1. **Problem Disambiguation** (when multiple shapes fit).
-2. **Core Primitives (Ranked 4–6)**.
-3. **Neighboring Fields & Analogy Break-Points**.
-4. **Unmentioned Concerns & Simplicity Guard**.
-5. **Rewritten Problem Statement**: rewrite the user's description tightly with the earned terms, zero padding.
-6. **Next Owner**: route to `grill-plan` for unresolved product choices, `feasibility-research` for external API/platform checks, `improve-codebase-architecture` for module/seam design, or `technical-plan` when behavior is settled.
+Lead with the chosen framing, then deliver:
+1. Problem disambiguation (when multiple shapes fit).
+2. Ranked core primitives (4–6).
+3. Cross-disciplinary transfers with break-points (or plain falsification of a user hunch).
+4. Unmentioned constraints and simplicity guard.
+5. Tight rewritten problem statement using the earned vocabulary.
+6. Narrowest next step (structural review, external feasibility check, requirement convergence, or technical design).

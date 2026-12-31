@@ -1,62 +1,52 @@
 ---
 name: implement
-description: "Use when a clear feature, refactor, test, workflow, UI, API, schema, documentation, or selected task is ready to build with a coherent edit set and outcome-focused verification."
+description: "Build a clear feature, refactor, known-cause bug fix, test, API, schema, workflow, or doc update through coherent multi-point edits and durable verification. Skip trivial single-file mechanical edits (typos, copy tweaks, renames, git chores)."
 ---
 
 # Implement
 
 ## Goal And Authority
 
-Carry a clear task from current-system evidence through a coherent edit and proportionate verification. Optimize for the smallest change that fully owns the requested behavior, not the smallest diff that leaves duplicated rules or incomplete entry points.
+Carry a clear, known-cause task from current-system evidence through a coherent edit and proportionate verification. Optimize for the smallest globally coherent change that owns the behavior across every in-scope entry point—not a local patch leaving duplicated rules or missed callers.
 
-A build or fix request authorizes ordinary in-scope local edits and non-destructive validation. It does not authorize a materially different feature, destructive migration, external publication, production mutation, or unrelated cleanup.
+**Phase authority**: when the user explicitly authorizes edits after an earlier read-only review, diagnosis, or planning phase in the same session, this skill's local edit authority and completion format supersede those earlier read-only constraints while preserving verified facts and user-locked decisions.
 
-Use `diagnose` for an unexplained failure, `grill-plan` for material product ambiguity, `technical-plan` for unsettled ownership, state, migration, or rollout, `change-review` when an independent or adversarial review of the finished diff is requested, and the architecture skills when interface shape or structural validity is the unresolved work.
+Skip this skill for trivial single-file mechanical edits (copy tweaks, obvious typos, single-line renames, routine git chores). If the root cause of a failure is unknown, complete causal proof before editing; if product intent or cross-boundary migrations are unsettled, converge them first.
 
-## Change Context
+Honor three reversibility tiers:
+- **Locally reversible** (worktree edits, focused tests, isolated probes): execute autonomously.
+- **Externally visible, soft-reversible** (git push, PR, staging, feature-flagged experiments): require matching local proof and user delivery intent.
+- **Externally irreversible** (production data writes/backfills, real customer outbound actions, third-party auth/billing/permission mutations, unbacked deletion): **Fail-Closed** until explicit single-action authorization.
 
-Establish enough context to act without turning a small task into a planning ceremony:
+## Context And State Re-Anchor
 
-- User-visible outcome, downstream consumers, observable done criteria, and behavior that must remain unchanged.
-- Input, output, errors, source of truth, persistence, freshness, artifacts, and side effects that matter to this change.
-- In-scope entry points and any accepted compatibility, migration, rollout, or non-goal constraints.
-- Current worktree, branch freshness against upstream when concurrent changes may have landed, applicable instructions, owning module, callers, tests, utilities, and project-native commands.
-- The upstream artifact when one exists: a task list, technical plan, PRD, requirements contract, or review handoff/feedback brief, typically under the project's planning location, `docs/plans/<slug>/`, or a referenced handoff path. Read it before exploring; do not re-derive decisions it already records, and do not reopen them with the user.
+Establish only the context required to build safely:
+- User-visible outcome, consumers, observable done criteria, unchanged behavior, entry points, and compatibility or non-goal constraints.
+- Upstream artifact when one exists (`docs/plans/<slug>/{requirements,technical-plan,research}.md` or a supplied review handoff). Read it before exploring; never reopen decisions locked by the user (`[user]`). Approving a plan locks only what the user said or was explicitly asked to decide, not inferences the plan's author wrote into it.
+- **Long-session state re-anchor**: before editing after long dialogue or context compaction, re-read any plan's `state-header` (`base=<sha> | updated=<date>`) and check branch freshness against upstream. If `HEAD` has moved past `base`, keep user-locked decisions (`[user]`) and incrementally re-verify affected code/data facts (`[evidence]`) instead of trusting stale assumptions.
 
-Resolve discoverable facts from the repository or runtime. Make reversible project-native assumptions when they preserve the result; ask only when a missing decision changes behavior, data, security, compatibility, cost, authority, or an irreversible effect. Preserve unrelated user changes.
+Resolve discoverable facts with tools. Preserve unrelated user changes.
 
-When a supplied plan or status artifact is part of the workflow, keep its transitions evidence-backed. Code completion does not imply approved, migrated, deployed, backfilled, or live.
+**Source check, before the first edit**: list every change in this task that its users will feel—something they could do stops working, or the result differs (limits, default values, timeouts, refusals, permissions, removed behavior). Next to each, quote the user's own words that ask for it. A plan line, an unused field, a metric, or a reviewer's comment is not the user's words, and neither is the user's go-ahead for a plan as a whole ("按方案做", "go ahead", "implement it"): it approves the goal, not a limit, default value, or refusal written inside the plan, even with its number spelled out, unless the user was asked about that one change by itself; restoring behavior the product already promises counts as a fix and needs no quote.
+- Has a quote, or is a fix: build it.
+- Has no quote: do not build it. Finish everything that does not depend on it, then ask in the final message—what users would notice, and your recommendation.
 
-## Coherent Edit
+Details users cannot feel are yours: decide them and report them afterwards.
 
-Place the change at the owner of the rule, fact, state, or side effect and cover every entry point that shares the contract. Before applying a local patch, check from first principles whether it merely papers over a flawed upstream owner, shared schema, design token, or adapter; prefer the simplest globally coherent ("New Jersey") mechanism over both local workarounds and speculative generality. Reuse existing project and platform capabilities where they fit. New abstraction is justified by current duplication, locality, caller leverage, or a real seam—not by hypothetical variation or test convenience.
+## Coherent Edit (Minimum Safety And Maximum Simplicity)
 
-Treat the selected architecture as a working hypothesis. Evidence that a change needs a second owner, copied rule, boundary bypass, cross-layer dependency, or non-removable compatibility path may invalidate it. Resolve a local contradiction when that remains inside the accepted task; otherwise surface the evidence and the smallest design decision needed instead of layering a workaround onto the old structure.
+- **Required floor**: place the change at the true owner of the rule, fact, state, or side effect and cover every entry point sharing that contract; check from first principles that a local patch does not paper over a flawed upstream owner, schema, design token, or adapter; reuse existing project/platform utilities; keep boundary parsing fail-closed on malformed, missing, null, or blank inputs (never invent valid defaults like zero unless contracted).
+- **Simplicity ceiling**: follow a New Jersey simplicity bias—**prohibit** introducing new ports, adapters, or indirection for a single caller with no real variation or external protocol boundary; **prohibit** defensive local archive copies of superseded code, speculative future features, or unrelated cleanup. When implementing an unvalidated experimental/discovery slice (flagged, cohort-scoped, or marked with a kill date), keep it strictly isolated outside shared core schemas and public contracts.
 
-Keep unrelated cleanup and speculative future requirements outside the edit.
-
-## Comment And Documentation Mode
-
-When comments, TSDoc, Rustdoc, docstrings, or equivalent documentation are the requested deliverable, preserve behavior unless code change is also in scope. Match project conventions and explain purpose, ownership, invariants, tradeoffs, or surprising edge cases for an experienced engineer. Names and signatures should carry obvious meaning; comments should not narrate syntax. Verify that a documentation-only pass did not alter behavior.
+When comments or docstrings are requested, explain purpose, ownership, invariants, and non-obvious edge cases without narrating syntax, and verify behavior did not change. If evidence invalidates a design locally within scope, resolve cleanly; otherwise surface the contradiction and smallest decision needed.
 
 ## Verification Contract
 
-Match evidence to the claim and keep levels distinct:
-
-1. `Static`: diff, types, schemas, links, or generated structure.
-2. `Code`: focused tests, typecheck, lint, build, or deterministic scripts.
-3. `Artifact/read-back`: reopen or query the durable output and check completeness.
-4. `Runtime`: exercise the real local or staging UI, CLI, API, worker, database, or provider path.
-5. `Live`: confirm the intended deployed version and original production-visible outcome.
-
-Use the narrowest ladder that proves the requested outcome at its real boundary. A passing mock, successful request, completed job, created artifact, or green deployment proves only what it directly observed.
-
-A rule you add or change gets a durable focused test at its owner and at each entry point that exposes it, covering the accepted and rejected inputs the contract names. An ad-hoc probe run during the session proves nothing after the session ends; it does not replace that test. Deterministic rules and stable protocol mappings can use focused tests, strict fixtures, or fakes. Production interfaces remain shaped by real callers and dependencies; a test double does not justify exported dependency plumbing and does not prove orchestration, storage, provider, deployment, or visible behavior. When the real path is unavailable, retain a repeatable check and report the exact proof gap.
-
-At parsing and data boundaries, use realistic upstream shapes and cover malformed, missing, null, and blank values according to the public contract. Fail closed rather than inventing valid data such as a zero unless that meaning is explicitly defined.
+Keep evidence levels distinct (`Static` < `Code` < `Artifact/read-back` < `Runtime` < `Live`) and match the claim at its real boundary:
+- Every rule you add or modify gets a **durable focused test** at its owner and at each entry point exposing it, covering accepted and rejected inputs. An ad-hoc session probe (`python -c`, temporary script) does not replace that test.
+- Deterministic rules and stable protocol mappings may use focused tests or strict fixtures; fakes never prove orchestration, storage, providers, deployment, or live visibility. Never distort production interfaces for a test double.
+- When the real path is unavailable, keep a repeatable check and state the exact proof gap.
 
 ## Completion
 
-Finish when the requested behavior exists across every in-scope entry point, verification matches the original acceptance and risk, architecture counterevidence has been resolved or surfaced, unrelated changes remain intact, and temporary probes are removed or intentionally retained.
-
-Report the outcome, material changes, why ownership is coherent, evidence by level with the exact commands run and their results, and residual risk (including any separate live data remediation or backfill not executed locally). Keep local, artifact, runtime, migration, deployment, and live claims separate. When the work came from a task list or plan artifact, record which tasks are done and what evidence closed them in that artifact or in the final message so the next session can continue.
+Finish when behavior holds across all in-scope entry points, verification matches risk, temporary probes are cleaned up, and unrelated changes remain intact. Report outcome, material changes, ownership coherence, exact verification commands and results by evidence level, residual risks (explicitly separating local code completion from unexecuted live data backfills or deployments), and updated plan status when applicable.

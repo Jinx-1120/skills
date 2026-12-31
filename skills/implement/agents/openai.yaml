@@ -1,4 +1,4 @@
 interface:
   display_name: "Implement"
-  short_description: "Build clear tasks through verified outcomes"
-  default_prompt: "Use $implement to carry this clear task through repository inspection, a coherent edit, proportionate verification, read-back or runtime proof where relevant, and a truthful completion report."
+  short_description: "Build clear tasks with safety floor and simplicity ceiling"
+  default_prompt: "Use $implement for clear, known-cause tasks: re-anchor to any plan state header and upstream branch state, apply a coherent New Jersey-style edit without speculative abstraction, add durable focused tests at owner and entry points, and report exact evidence by level."
